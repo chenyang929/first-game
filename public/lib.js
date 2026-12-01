@@ -2,6 +2,8 @@
 // 页面里的一切判断都从这里来。
 
 export const EPOCH = '2026-01-01';
+export const MAX_GUESSES = 5;
+export const WIN_KM = 150;
 const MS = 86400000;
 const R = 6371;
 
@@ -76,4 +78,39 @@ export function shareText({ idx, guesses, places }) {
     `Daily Geo #${idx} · ${guesses.length} guess${guesses.length === 1 ? '' : 'es'}`,
     ...lines
   ].join('\n');
+}
+// 一次猜测的全部判定。纯函数，UI 只负责把它画出来。
+export function scoreGuess(p, answer) {
+  const km = distanceKm(p, answer);
+  return {
+    code: p.code,
+    name: p.name,
+    km,
+    dir: octant(bearingDeg(p, answer)),
+    tier: heatTier(km),
+    emoji: gridEmoji(km),
+    won: km <= WIN_KM
+  };
+}
+
+// 一局结束时的记账。胜负都必须走这里，否则连续天数永远只在赢的时候变化。
+export function settle(state, day, won, tries) {
+  if (state.lastDay === day) return state;
+  const next = Object.assign({}, state);
+  if (won) {
+    next.streak = state.lastDay === day - 1 ? state.streak + 1 : 1;
+    next.won = state.won + 1;
+  } else {
+    next.streak = 0;
+  }
+  next.played = state.played + 1;
+  next.lastDay = day;
+  next.max = Math.max(state.max, next.streak);
+  next.dist = state.dist.concat([tries]);
+  return next;
+}
+
+// 还允许猜几次。0 表示本局结束。
+export function remaining(game) {
+  return Math.max(0, MAX_GUESSES - game.guesses.length);
 }
