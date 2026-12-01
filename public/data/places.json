@@ -1,0 +1,628 @@
+{
+  "source": "Natural Earth 1:110m admin_0_countries (public domain)",
+  "epoch": "2026-01-01",
+  "generatedAt": "2026-12-01",
+  "count": 62,
+  "places": [
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "zh": "阿根廷",
+      "lat": -33.5,
+      "lon": -64.17,
+      "region": "SouthAmerica",
+      "tier": 1,
+      "pop": 44938712
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "zh": "澳大利亚",
+      "lat": -24.13,
+      "lon": 134.05,
+      "region": "Oceania",
+      "tier": 1,
+      "pop": 25364307
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "zh": "巴西",
+      "lat": -12.1,
+      "lon": -49.56,
+      "region": "SouthAmerica",
+      "tier": 1,
+      "pop": 211049527
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "zh": "加拿大",
+      "lat": 60.32,
+      "lon": -101.91,
+      "region": "NorthAmerica",
+      "tier": 1,
+      "pop": 37589262
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "zh": "埃及",
+      "lat": 26.19,
+      "lon": 29.45,
+      "region": "Africa",
+      "tier": 1,
+      "pop": 100388073
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "zh": "法国",
+      "lat": 46.7,
+      "lon": 2.55,
+      "region": "Europe",
+      "tier": 1,
+      "pop": 67059887
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "zh": "德国",
+      "lat": 50.96,
+      "lon": 9.68,
+      "region": "Europe",
+      "tier": 1,
+      "pop": 83132799
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "zh": "印度",
+      "lat": 22.69,
+      "lon": 79.36,
+      "region": "Asia",
+      "tier": 1,
+      "pop": 1366417754
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "zh": "印度尼西亚",
+      "lat": -0.95,
+      "lon": 101.89,
+      "region": "Asia",
+      "tier": 1,
+      "pop": 270625568
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "zh": "意大利",
+      "lat": 44.73,
+      "lon": 11.08,
+      "region": "Europe",
+      "tier": 1,
+      "pop": 60297396
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "zh": "日本",
+      "lat": 36.14,
+      "lon": 138.44,
+      "region": "Asia",
+      "tier": 1,
+      "pop": 126264931
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "zh": "墨西哥",
+      "lat": 23.92,
+      "lon": -102.29,
+      "region": "NorthAmerica",
+      "tier": 1,
+      "pop": 127575529
+    },
+    {
+      "code": "CN",
+      "name": "People's Republic of China",
+      "zh": "中华人民共和国",
+      "lat": 32.5,
+      "lon": 106.34,
+      "region": "Asia",
+      "tier": 1,
+      "pop": 1397715000
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "zh": "俄罗斯",
+      "lat": 58.25,
+      "lon": 44.69,
+      "region": "Europe",
+      "tier": 1,
+      "pop": 144373535
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "zh": "南非",
+      "lat": -29.71,
+      "lon": 23.67,
+      "region": "Africa",
+      "tier": 1,
+      "pop": 58558270
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "zh": "大韩民国",
+      "lat": 36.38,
+      "lon": 128.13,
+      "region": "Asia",
+      "tier": 1,
+      "pop": 51709098
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "zh": "西班牙",
+      "lat": 40.09,
+      "lon": -3.46,
+      "region": "Europe",
+      "tier": 1,
+      "pop": 47076781
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "zh": "土耳其",
+      "lat": 39.35,
+      "lon": 34.51,
+      "region": "Asia",
+      "tier": 1,
+      "pop": 83429615
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "zh": "英国",
+      "lat": 54.4,
+      "lon": -2.12,
+      "region": "Europe",
+      "tier": 1,
+      "pop": 66834405
+    },
+    {
+      "code": "US",
+      "name": "United States of America",
+      "zh": "美国",
+      "lat": 39.54,
+      "lon": -97.48,
+      "region": "NorthAmerica",
+      "tier": 1,
+      "pop": 328239523
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "zh": "孟加拉国",
+      "lat": 24.21,
+      "lon": 89.68,
+      "region": "Asia",
+      "tier": 2,
+      "pop": 163046161
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "zh": "智利",
+      "lat": -38.15,
+      "lon": -72.32,
+      "region": "SouthAmerica",
+      "tier": 2,
+      "pop": 18952038
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "zh": "哥伦比亚",
+      "lat": 3.37,
+      "lon": -73.17,
+      "region": "SouthAmerica",
+      "tier": 2,
+      "pop": 50339443
+    },
+    {
+      "code": "CU",
+      "name": "Cuba",
+      "zh": "古巴",
+      "lat": 21.33,
+      "lon": -77.98,
+      "region": "NorthAmerica",
+      "tier": 2,
+      "pop": 11333483
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia",
+      "zh": "埃塞俄比亚",
+      "lat": 8.03,
+      "lon": 39.09,
+      "region": "Africa",
+      "tier": 2,
+      "pop": 112078730
+    },
+    {
+      "code": "GR",
+      "name": "Greece",
+      "zh": "希腊",
+      "lat": 39.49,
+      "lon": 21.73,
+      "region": "Europe",
+      "tier": 2,
+      "pop": 10716322
+    },
+    {
+      "code": "IR",
+      "name": "Iran",
+      "zh": "伊朗",
+      "lat": 32.17,
+      "lon": 54.93,
+      "region": "Asia",
+      "tier": 2,
+      "pop": 82913906
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "zh": "爱尔兰",
+      "lat": 53.08,
+      "lon": -7.8,
+      "region": "Europe",
+      "tier": 2,
+      "pop": 4941444
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "zh": "以色列",
+      "lat": 30.91,
+      "lon": 34.85,
+      "region": "Asia",
+      "tier": 2,
+      "pop": 9053300
+    },
+    {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "zh": "哈萨克斯坦",
+      "lat": 49.05,
+      "lon": 68.69,
+      "region": "Asia",
+      "tier": 2,
+      "pop": 18513930
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "zh": "肯尼亚",
+      "lat": 0.55,
+      "lon": 37.91,
+      "region": "Africa",
+      "tier": 2,
+      "pop": 52573973
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "zh": "马来西亚",
+      "lat": 2.53,
+      "lon": 113.84,
+      "region": "Asia",
+      "tier": 2,
+      "pop": 31949777
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "zh": "摩洛哥",
+      "lat": 31.65,
+      "lon": -7.19,
+      "region": "Africa",
+      "tier": 2,
+      "pop": 36471769
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "zh": "荷兰",
+      "lat": 52.42,
+      "lon": 5.61,
+      "region": "Europe",
+      "tier": 2,
+      "pop": 17332850
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "zh": "新西兰",
+      "lat": -39.76,
+      "lon": 172.79,
+      "region": "Oceania",
+      "tier": 2,
+      "pop": 4917000
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "zh": "尼日利亚",
+      "lat": 9.44,
+      "lon": 7.5,
+      "region": "Africa",
+      "tier": 2,
+      "pop": 200963599
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "zh": "挪威",
+      "lat": 61.36,
+      "lon": 9.68,
+      "region": "Europe",
+      "tier": 2,
+      "pop": 5347896
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "zh": "巴基斯坦",
+      "lat": 29.33,
+      "lon": 68.55,
+      "region": "Asia",
+      "tier": 2,
+      "pop": 216565318
+    },
+    {
+      "code": "PE",
+      "name": "Peru",
+      "zh": "秘鲁",
+      "lat": -12.98,
+      "lon": -72.9,
+      "region": "SouthAmerica",
+      "tier": 2,
+      "pop": 32510453
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "zh": "菲律宾",
+      "lat": 11.2,
+      "lon": 122.47,
+      "region": "Asia",
+      "tier": 2,
+      "pop": 108116615
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "zh": "波兰",
+      "lat": 51.99,
+      "lon": 19.49,
+      "region": "Europe",
+      "tier": 2,
+      "pop": 37970874
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "zh": "葡萄牙",
+      "lat": 39.61,
+      "lon": -8.27,
+      "region": "Europe",
+      "tier": 2,
+      "pop": 10269417
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "zh": "沙特阿拉伯",
+      "lat": 23.81,
+      "lon": 44.7,
+      "region": "Asia",
+      "tier": 2,
+      "pop": 34268528
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "zh": "瑞典",
+      "lat": 65.86,
+      "lon": 19.02,
+      "region": "Europe",
+      "tier": 2,
+      "pop": 10285453
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "zh": "瑞士",
+      "lat": 46.72,
+      "lon": 7.46,
+      "region": "Europe",
+      "tier": 2,
+      "pop": 8574832
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "zh": "泰国",
+      "lat": 15.46,
+      "lon": 101.07,
+      "region": "Asia",
+      "tier": 2,
+      "pop": 69625582
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "zh": "乌克兰",
+      "lat": 49.72,
+      "lon": 32.14,
+      "region": "Europe",
+      "tier": 2,
+      "pop": 44385155
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "zh": "阿拉伯联合酋长国",
+      "lat": 23.47,
+      "lon": 54.55,
+      "region": "Asia",
+      "tier": 2,
+      "pop": 9770529
+    },
+    {
+      "code": "VE",
+      "name": "Venezuela",
+      "zh": "委内瑞拉",
+      "lat": 7.18,
+      "lon": -64.6,
+      "region": "SouthAmerica",
+      "tier": 2,
+      "pop": 28515829
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "zh": "越南",
+      "lat": 21.72,
+      "lon": 105.39,
+      "region": "Asia",
+      "tier": 2,
+      "pop": 96462106
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "zh": "玻利维亚",
+      "lat": -16.67,
+      "lon": -64.59,
+      "region": "SouthAmerica",
+      "tier": 3,
+      "pop": 11513100
+    },
+    {
+      "code": "FJ",
+      "name": "Fiji",
+      "zh": "斐济",
+      "lat": -17.83,
+      "lon": 177.98,
+      "region": "Oceania",
+      "tier": 3,
+      "pop": 889953
+    },
+    {
+      "code": "GH",
+      "name": "Ghana",
+      "zh": "加纳",
+      "lat": 7.72,
+      "lon": -1.04,
+      "region": "Africa",
+      "tier": 3,
+      "pop": 30417856
+    },
+    {
+      "code": "IS",
+      "name": "Iceland",
+      "zh": "冰岛",
+      "lat": 64.78,
+      "lon": -18.67,
+      "region": "Europe",
+      "tier": 3,
+      "pop": 361313
+    },
+    {
+      "code": "JM",
+      "name": "Jamaica",
+      "zh": "牙买加",
+      "lat": 18.14,
+      "lon": -77.32,
+      "region": "NorthAmerica",
+      "tier": 3,
+      "pop": 2948279
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "zh": "蒙古国",
+      "lat": 46,
+      "lon": 104.15,
+      "region": "Asia",
+      "tier": 3,
+      "pop": 3225167
+    },
+    {
+      "code": "MM",
+      "name": "Myanmar",
+      "zh": "缅甸",
+      "lat": 21.57,
+      "lon": 95.8,
+      "region": "Asia",
+      "tier": 3,
+      "pop": 54045420
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "zh": "尼泊尔",
+      "lat": 28.3,
+      "lon": 83.64,
+      "region": "Asia",
+      "tier": 3,
+      "pop": 28608710
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "zh": "塞内加尔",
+      "lat": 15.14,
+      "lon": -14.78,
+      "region": "Africa",
+      "tier": 3,
+      "pop": 16296364
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "zh": "斯里兰卡",
+      "lat": 7.58,
+      "lon": 80.7,
+      "region": "Asia",
+      "tier": 3,
+      "pop": 21803000
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania",
+      "zh": "坦桑尼亚",
+      "lat": -6.05,
+      "lon": 34.96,
+      "region": "Africa",
+      "tier": 3,
+      "pop": 58005463
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "zh": "乌兹别克斯坦",
+      "lat": 41.69,
+      "lon": 64.01,
+      "region": "Asia",
+      "tier": 3,
+      "pop": 33580650
+    }
+  ]
+}
