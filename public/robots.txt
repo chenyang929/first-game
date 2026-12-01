@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://first-game.chenyang929code-725.workers.dev/sitemap.xml
