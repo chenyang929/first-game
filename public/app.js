@@ -1,47 +1,62 @@
 // 界面层：只做三件事——读数据、接输入、写状态。判断逻辑全在 lib.js。
 
 import {
+  MAX_GUESSES,
   todayIndex,
   placeFor,
-  distanceKm,
-  bearingDeg,
-  octant,
+  scoreGuess,
+  settle,
+  remaining,
+  TIER_LABEL,
   ARROWS,
   POINTS,
-  heatTier,
-  TIER_LABEL,
-  gridEmoji,
   shareText
 } from './lib.js';
 
-const STORE_KEY = 'dailygeo:v2';
-const WIN_KM = 150;
+const STORE_KEY = 'dailygeo:record:v2';
+const TODAY_KEY = 'dailygeo:today:v1';
 
 // --- 状态：今日进度与累计记录分开存 ---
 
-function fresh() {
+function freshRecord() {
   return { v: 2, lastDay: null, streak: 0, max: 0, played: 0, won: 0, dist: [] };
 }
 
 function migrate(raw) {
-  if (!raw || raw.v !== 2) return fresh();
-  return Object.assign(fresh(), raw);
+  if (!raw || raw.v !== 2) return freshRecord();
+  return Object.assign(freshRecord(), raw);
 }
 
-function load() {
+function loadRecord() {
   try {
     return migrate(JSON.parse(localStorage.getItem(STORE_KEY) || 'null'));
   } catch (e) {
-    return fresh(); // 坏数据当新用户，绝不白屏
+    return freshRecord(); // 坏数据当新用户，绝不白屏
   }
 }
 
-function save(state) {
+function saveRecord() {
   try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    localStorage.setItem(STORE_KEY, JSON.stringify(record));
   } catch (e) {
-    /* 存储满或被禁用：本局照样能玩 */
+    /* 存储满或被禁用：本局照样能玩，只是不保留 */
   }
+}
+
+function loadToday(day) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(TODAY_KEY) || 'null');
+    if (!raw || raw.v !== 1 || raw.day !== day || !Array.isArray(raw.codes)) return [];
+    return raw.codes;
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveToday(day) {
+  try {
+    localStorage.setItem(TODAY_KEY, JSON.stringify({ v: 1, day, codes: guesses.map((g) => g.code) }));
+  } catch (e) {}
 }
 
 // --- 启动 ---
@@ -54,15 +69,16 @@ const ui = {
   status: document.getElementById('status'),
   streak: document.getElementById('stat-streak'),
   played: document.getElementById('stat-played'),
-  share: document.getElementById('share-button')
+  share: document.getElementById('share-button'),
+  toast: document.getElementById('toast')
 };
 
 const idx = todayIndex();
-const state = load();
+let record = loadRecord();
 let places = [];
 let answer = null;
 let guesses = [];
-let solved = false;
+let over = false;
 
 async function init() {
   const res = await fetch('./data/places.json');
@@ -73,8 +89,19 @@ async function init() {
   ui.day.textContent = '#' + idx;
   places.forEach((p) => ui.select.appendChild(new Option(p.name, p.code)));
 
-  ui.streak.textContent = state.streak;
-  ui.played.textContent = state.played;
+  ui.streak.textContent = record.streak;
+  ui.played.textContent = record.played;
+
+  // 恢复今天的进度：刷新页面不等于重开一局
+  const canned = loadToday(idx);
+  canned.forEach((code) => {
+    const p = places.find((x) => x.code === code);
+    if (p) addGuess(p);
+  });
+  const last = guesses[guesses.length - 1];
+  if (last && last.won) finish(true);
+  else if (guesses.length >= MAX_GUESSES) finish(false);
+  else if (guesses.length) ui.status.textContent = remaining({ guesses }) + ' guesses left today.';
 
   ui.button.addEventListener('click', guess);
   ui.select.addEventListener('keydown', (e) => {
@@ -86,53 +113,47 @@ async function init() {
 // --- 一局 ---
 
 function guess() {
-  if (solved) return;
-  const code = ui.select.value;
-  const p = places.find((x) => x.code === code);
+  if (over) return;
+  const code = ui.select.value;  const p = places.find((x) => x.code === code);
   if (!p || guesses.some((g) => g.code === code)) return;
 
-  const km = distanceKm(p, answer);
-  const dir = octant(bearingDeg(p, answer));
-  guesses.push({ code, km });
+  const result = addGuess(p);
+  saveToday(idx);
+
+  if (result.won) {
+    finish(true);
+    return;
+  }
+  if (remaining({ guesses }) === 0) {
+    finish(false);
+    return;
+  }
+  ui.status.textContent =
+    'Not yet — ' + TIER_LABEL[result.tier] + '. ' + remaining({ guesses }) + ' left.';
+}
+
+function addGuess(p) {
+  const r = scoreGuess(p, answer);
+  guesses.push(r);
 
   const row = document.createElement('li');
-  row.className = 'guess ' + heatTier(km);
+  row.className = 'guess ' + r.tier;
   row.innerHTML =
-    '<span class="g-emoji">' + gridEmoji(km) + '</span>' +
-    '<span class="g-name">' + p.name + '</span>' +
-    '<span class="g-dir">' + ARROWS[dir] + ' ' + POINTS[dir] + '</span>' +
-    '<span class="g-tier">' + TIER_LABEL[heatTier(km)] + '</span>';
+    '<span class="g-emoji">' + r.emoji + '</span>' +
+    '<span class="g-name">' + r.name + '</span>' +
+    '<span class="g-dir">' + ARROWS[r.dir] + ' ' + POINTS[r.dir] + '</span>' +
+    '<span class="g-tier">' + TIER_LABEL[r.tier] + '</span>';
   ui.list.appendChild(row);
-
-  if (km <= WIN_KM) {
-    solved = true;
-    finish(true);
-  } else {
-    ui.status.textContent = 'Try again — ' + TIER_LABEL[heatTier(km)] + '.';
-  }
+  return r;
 }
 
 function finish(won) {
-  const day = idx;
-  if (state.lastDay === day) {
-    ui.status.textContent = 'Already played today. Come back tomorrow.';
-    return;
-  }
-  const before = state.streak;
-  if (won) {
-    state.streak = state.lastDay === day - 1 ? before + 1 : 1;
-    state.won += 1;
-  } else {
-    state.streak = 0;
-  }
-  state.played += 1;
-  state.lastDay = day;
-  state.max = Math.max(state.max, state.streak);
-  state.dist.push(guesses.length);
-  save(state);
+  over = true;
+  record = settle(record, idx, won, guesses.length);
+  saveRecord();
 
-  ui.streak.textContent = state.streak;
-  ui.played.textContent = state.played;
+  ui.streak.textContent = record.streak;
+  ui.played.textContent = record.played;
   ui.button.disabled = true;
   ui.select.disabled = true;
   ui.share.hidden = false;
@@ -140,14 +161,17 @@ function finish(won) {
   if (won) {
     ui.status.innerHTML =
       '<strong>Got it: ' + answer.name + '</strong> in ' + guesses.length +
-      ' guess' + (guesses.length === 1 ? '' : 'es') + '. Streak ' + state.streak + '.';
+      ' guess' + (guesses.length === 1 ? '' : 'es') + '. Streak ' + record.streak + '.';
+  } else {
+    ui.status.innerHTML =
+      '<strong>Out of guesses. It was ' + answer.name + '.</strong> Streak reset — back tomorrow.';
   }
 }
 
-// --- 分享：复制一段不点链接也能看懂的文本 ---
+// --- 分享：一段不点链接也能看懂的文本，不含答案 ---
 
 async function copyShare() {
-  const text = shareText({ idx, guesses, places }) + '\nplay: ' + location.origin + '/';
+  const text = shareText({ idx, guesses }) + '\nplay: ' + location.origin + '/';
   try {
     await navigator.clipboard.writeText(text);
     flash('Copied.');
@@ -164,7 +188,7 @@ async function copyShare() {
       document.execCommand('copy');
       flash('Copied.');
     } catch (err) {
-      flash('Copy failed — select the text below.');
+      flash('Copy failed — the text is in the status line.');
       ui.status.textContent = text;
     }
     document.body.removeChild(ta);
@@ -172,11 +196,10 @@ async function copyShare() {
 }
 
 function flash(msg) {
-  const n = document.getElementById('toast');
-  n.textContent = msg;
-  n.hidden = false;
+  ui.toast.textContent = msg;
+  ui.toast.hidden = false;
   clearTimeout(flash.t);
-  flash.t = setTimeout(() => (n.hidden = true), 1600);
+  flash.t = setTimeout(() => (ui.toast.hidden = true), 1600);
 }
 
 init().catch((e) => {
