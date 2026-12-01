@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to play Daily Geo — rules, scoring and time zone</title>
+<meta name="description" content="Daily Geo rules: five guesses, distance and direction after each one, four distance bands, a new country at midnight UTC. No account needed.">
+<link rel="canonical" href="https://first-game.chenyang929code-725.workers.dev/how-to-play.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to play Daily Geo">
+<meta property="og:description" content="Five guesses, distance and direction after each one, one country a day at midnight UTC.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./game.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many guesses do I get in Daily Geo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Five. A guess within 150 km of the answer counts as correct."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the colours mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There are four distance bands: very close (under 500 km), close (500 to 3,000 km), far (3,000 to 8,000 km) and very far (over 8,000 km). Green marks a correct guess."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does the puzzle change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At midnight UTC. Every player worldwide gets the same country on the same day, so results stay comparable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your streak and history are stored in your browser only. Clearing site data clears your record."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an archive of past puzzles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The puzzle order is fixed in advance, so publishing past answers would reveal future ones."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="head">
+  <h1>How to play Daily Geo</h1>
+  <p class="sub"><a href="./">← back to today’s puzzle</a></p>
+</header>
+
+<main>
+  <section class="prose">
+    <h2>The idea</h2>
+    <p>Daily Geo hides one country per day behind a fixed list. You name a country, and the game tells you two things: how far the answer is, and in which direction. Repeat until you land on it or run out of tries.</p>
+
+    <h2>Rules</h2>
+    <ol>
+      <li>You get <strong>five guesses</strong> per day.</li>
+      <li>Each guess returns a <strong>distance band</strong> and a <strong>compass direction</strong>.</li>
+      <li>The arrow points at the <em>answer</em>, never at your guess. If you guess Japan and the arrow points west, the answer is west of Japan.</li>
+      <li>A guess within <strong>150 km</strong> counts as correct. Anything further is a miss, even if it is in the right direction.</li>
+      <li>Five misses end the day and reset your streak to zero.</li>
+    </ol>
+
+    <h2>Distance bands</h2>
+    <p>The game deliberately hides exact kilometres. With only a few dozen countries in the pool, two precise distances are usually enough to pinpoint the answer by triangulation — which removes the puzzle. Four bands keep the information useful without giving it away.</p>
+    <ul>
+      <li><strong>Very close</strong> — under 500 km. One or two neighbours away.</li>
+      <li><strong>Close</strong> — 500 to 3,000 km. Same region, different country.</li>
+      <li><strong>Far</strong> — 3,000 to 8,000 km. Different continent, usually.</li>
+      <li><strong>Very far</strong> — over 8,000 km. Half a world away.</li>
+    </ul>
+
+    <h2>Time zone and the daily reset</h2>
+    <p>The puzzle changes at <strong>midnight UTC</strong>. That means 00:00 in London, 08:00 in Beijing, and 16:00 the previous day in Los Angeles. A fixed global moment is what makes shared results comparable: two players on the same date are always solving the same country.</p>
+    <p>Using each player’s local midnight instead would feel more natural but break comparability — one player’s "today" would be another player’s "yesterday", and the shared grid would mean nothing.</p>
+
+    <h2>Sharing</h2>
+    <p>When the round ends you can copy a result grid. It encodes distance bands only, never the answer, so posting it does not spoil the puzzle for anyone still playing.</p>
+
+    <h2>Questions</h2>
+
+    <h3>How many guesses do I get?</h3>
+    <p>Five. A guess within 150 km of the answer counts as correct.</p>
+
+    <h3>What do the colours mean?</h3>
+    <p>Four distance bands: very close, close, far, very far. Green marks a correct guess.</p>
+
+    <h3>When does the puzzle change?</h3>
+    <p>At midnight UTC, every day.</p>
+
+    <h3>Do I need an account?</h3>
+    <p>No. Your streak lives in this browser only. Clearing site data clears your record, and there is nothing to recover on a server.</p>
+
+    <h3>Is there an archive of past puzzles?</h3>
+    <p>No. The puzzle order is fixed in advance, so publishing past answers would reveal the next ones. This is a deliberate trade: no archive page, no spoilers.</p>
+
+    <h3>Why only one puzzle a day?</h3>
+    <p>Because the daily limit is what makes a result worth sharing. An endless mode would be a different game with a different reason to return.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Daily Geo · <a href="./">today’s puzzle</a></p>
+</footer>
+
+</body>
+</html>
