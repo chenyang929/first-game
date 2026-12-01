@@ -3,11 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 去掉下面这行之前，先确认页面里有足够的可索引正文，并提交 sitemap -->
 <meta name="robots" content="noindex">
-<title>first-game — under construction</title>
+<title>Daily Geo — guess the country in 5 tries</title>
+<meta name="description" content="One country a day. Guess it in five tries; each guess tells you how far and in which direction. Free, no account, one puzzle per day.">
+<link rel="canonical" href="https://first-game.chenyang929code-725.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daily Geo — one country a day">
+<meta property="og:description" content="Guess today’s country in five tries. Distance and direction after every guess.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./game.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Daily Geo",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 </head>
 <body>
-<h1>first-game</h1>
-<p>Placeholder. The game skeleton will replace this page.</p>
+
+<header class="head">
+  <h1>Daily Geo</h1>
+  <p class="sub">One country a day. <span id="day-number">#—</span></p>
+</header>
+
+<main>
+  <section class="stats" aria-label="Your record">
+    <div><b id="stat-streak">0</b><span>streak</span></div>
+    <div><b id="stat-played">0</b><span>played</span></div>
+  </section>
+
+  <section class="board">
+    <div class="picker">
+      <label for="guess-select">Pick a country</label>
+      <select id="guess-select">
+        <option value="">Loading…</option>
+      </select>
+      <button id="guess-button" type="button">Guess</button>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite">Five guesses. Close counts, exact wins.</p>
+
+    <ul id="guess-list" class="guess-list" aria-label="Your guesses"></ul>
+
+    <button id="share-button" type="button" class="share" hidden>Copy result</button>
+    <p id="toast" class="toast" hidden></p>
+  </section>
+
+  <noscript>
+    <p class="noscript">Daily Geo needs JavaScript to run the game. The rules below are readable without it.</p>
+  </noscript>
+
+  <section class="prose">
+    <h2>How to play</h2>
+    <p>Every day the site picks one country from a fixed list. Type or select a country and press Guess. You get five tries.</p>
+    <p>Each guess tells you two things: <strong>how far away</strong> the answer is, and <strong>which direction</strong> to go. The arrow always points at the answer, never at your guess. A guess within 150 km counts as correct.</p>
+    <p>Distance is shown in four bands instead of exact kilometres — very close, close, far, very far. That keeps the puzzle solvable without turning it into a coordinate lookup. The colours on your guess list follow the same four bands.</p>
+
+    <h2>When does the puzzle change?</h2>
+    <p>The puzzle changes at midnight UTC. Everyone in the world gets the same country on the same day, which is what makes the results comparable when you share them.</p>
+
+    <h2>Do I need an account?</h2>
+    <p>No. Your streak and your history live in this browser only. There is no login, no server-side profile, and nothing to sign up for. Clearing site data clears your streak.</p>
+
+    <h2>Why only one puzzle a day?</h2>
+    <p>Because a daily limit is what makes the result shareable. An endless mode would be a different game with a different reason to come back.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Daily Geo · built as a static page · <a href="/">home</a></p>
+</footer>
+
+<script type="module" src="./app.js"></script>
 </body>
 </html>
